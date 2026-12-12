@@ -1,7 +1,12 @@
 {
-  "upkeep": {"mode": "living", "refresh": "monthly", "workflow": ".github/workflows/actions.yml"},
+  "upkeep": {
+    "mode": "living",
+    "refresh": "monthly",
+    "workflow": ".github/workflows/actions.yml"
+  },
   "name": "cpi-uk",
-  "title": "UK Consumer Price Index",
+  "title": "UK consumer prices and inflation since 1800",
+  "description": "UK prices fell over the 19th century, then rose about 170-fold after 1900: what cost £1 in 1900 cost about £170 in 2025. The data is a consumer price index and annual inflation rate from 1800 (monthly since 1947), from the Office for National Statistics.",
   "sources": [
     {
       "name": "Office of National Statistics",
@@ -78,41 +83,115 @@
   ],
   "views": [
     {
-      "name": "graph",
-      "title": "UK Consumer Price Index (Monthly)",
-      "resourceName": "cpi-uk-monthly",
-      "specType": "simple",
-      "spec": {
-        "type": "line",
-        "group": "Date",
-        "series": [
-          "Price Index"
-        ]
-      }
-    },
-    {
-      "name": "graph",
-      "title": "UK Consumer Price Index (Annual)",
+      "name": "prices-since-1800",
+      "title": "UK prices fell over the 1800s, then rose about 170-fold after 1900",
       "resourceName": "cpi-uk-annual",
-      "specType": "simple",
+      "specType": "plot",
       "spec": {
-        "type": "line",
-        "group": "Year",
-        "series": [
-          "Price Index"
+        "height": 400,
+        "marginLeft": 56,
+        "x": {
+          "tickFormat": "d",
+          "label": null
+        },
+        "y": {
+          "type": "log",
+          "grid": true,
+          "label": "Price index (1974 = 100, log scale)",
+          "tickFormat": ",d"
+        },
+        "marks": [
+          {
+            "type": "line",
+            "x": "Year",
+            "y": "Price Index",
+            "stroke": "#111827",
+            "tip": true
+          },
+          {
+            "type": "ruleX",
+            "staticData": [
+              {
+                "Year": 1900
+              }
+            ],
+            "x": "Year",
+            "stroke": "#8b929d",
+            "strokeDasharray": "4,4",
+            "tip": false
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "Year": 1900,
+                "v": 9.2,
+                "label": "1900: lower than in 1800"
+              }
+            ],
+            "x": "Year",
+            "y": "v",
+            "text": "label",
+            "fontSize": 11,
+            "textAnchor": "start",
+            "dx": 6,
+            "dy": -10
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "Year": 2025,
+                "v": 1588.6,
+                "label": "2025: about 170 times 1900"
+              }
+            ],
+            "x": "Year",
+            "y": "v",
+            "text": "label",
+            "fontSize": 11,
+            "textAnchor": "end",
+            "dx": -6,
+            "dy": -8
+          }
         ]
       }
     },
     {
-      "name": "graph",
-      "title": "UK Inflation (Annual)",
+      "name": "inflation-since-1800",
+      "title": "UK inflation hit 11.6% in 2022, the highest since 1981",
       "resourceName": "inflation-uk",
-      "specType": "simple",
+      "specType": "plot",
       "spec": {
-        "type": "column",
-        "group": "Year",
-        "series": [
-          "Inflation"
+        "height": 320,
+        "marginLeft": 48,
+        "x": {
+          "tickFormat": "d",
+          "label": null
+        },
+        "y": {
+          "grid": true,
+          "label": "Annual inflation (%)"
+        },
+        "marks": [
+          {
+            "type": "ruleY",
+            "staticData": [
+              {
+                "y": 0
+              }
+            ],
+            "y": "y",
+            "stroke": "#8b929d",
+            "tip": false
+          },
+          {
+            "type": "ruleX",
+            "x": "Year",
+            "y": "Inflation",
+            "stroke": "#111827",
+            "tip": true
+          }
         ]
       }
     }

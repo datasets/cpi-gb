@@ -1,6 +1,6 @@
 <a className="gh-badge" href="https://datahub.io/core/cpi-gb"><img src="https://badgen.net/badge/icon/View%20on%20datahub.io/orange?icon=https://datahub.io/datahub-cube-badge-icon.svg&label&scale=1.25" alt="badge" /></a>
 
-Consumer Price Index (and hence inflation) for the UK from 1850 to the present (monthly since June 1947).
+UK prices fell over the 19th century, then rose about 170-fold after 1900: what cost £1 in 1900 cost about £170 in 2025. The data is a consumer price index and annual inflation rate from 1800 (monthly since 1947), from the Office for National Statistics.
 
 ## Data
 
@@ -9,7 +9,7 @@ Key source files are:
 * [Price Index 1800 to Present](https://www.ons.gov.uk/generator?format=csv&uri=/economy/inflationandpriceindices/timeseries/cdko/mm23)
 * [Inflation 1800 to Present](https://www.ons.gov.uk/generator?format=csv&uri=/economy/inflationandpriceindices/timeseries/cdko/mm23)
 
-We take these and just to a split out of annual from monthly and some tidying of the date format (see scripts/process.js).
+We take these and just to a split out of annual from monthly and some tidying of the date format (see scripts/process.py).
 
 ### Processing
 
