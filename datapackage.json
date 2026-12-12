@@ -190,7 +190,7 @@
             "x": "Year",
             "y": "Inflation",
             "stroke": "#111827",
-            "tip": true
+            "tip": false
           }
         ]
       }
