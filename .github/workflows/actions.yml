@@ -3,7 +3,7 @@ name: Update gdp data
 on:
   # Schedule to run on the 1st day of each month
   schedule:
-    - cron: '0 0 1 * *'
+    - cron: '0 9 1,23 * *'  # the ONS publishes in the third week of the month; the 1st catches a late release
 
   # Run on push to main branch
   push:
