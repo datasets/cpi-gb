@@ -4,7 +4,7 @@
     "refresh": "monthly",
     "workflow": ".github/workflows/actions.yml"
   },
-  "name": "cpi-uk",
+  "name": "cpi-gb",
   "title": "UK consumer prices and inflation since 1800",
   "description": "UK prices fell over the 19th century, then rose about 170-fold after 1900: what cost £1 in 1900 cost about £170 in 2025. The data is the long-run Retail Prices Index (RPI) and its annual inflation rate from 1800, with the index monthly since 1947, from the Office for National Statistics. RPI usually runs higher than the official CPI measure: 11.6% against 9.1% in 2022.",
   "sources": [
