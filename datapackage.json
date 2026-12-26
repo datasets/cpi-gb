@@ -6,12 +6,15 @@
   },
   "name": "cpi-uk",
   "title": "UK consumer prices and inflation since 1800",
-  "description": "UK prices fell over the 19th century, then rose about 170-fold after 1900: what cost £1 in 1900 cost about £170 in 2025. The data is a consumer price index and annual inflation rate from 1800 (monthly since 1947), from the Office for National Statistics.",
+  "description": "UK prices fell over the 19th century, then rose about 170-fold after 1900: what cost £1 in 1900 cost about £170 in 2025. The data is the long-run Retail Prices Index (RPI) and its annual inflation rate from 1800, with the index monthly since 1947, from the Office for National Statistics. RPI usually runs higher than the official CPI measure: 11.6% against 9.1% in 2022.",
   "sources": [
     {
-      "name": "Office of National Statistics",
-      "path": "https://www.ons.gov.uk/generator?format=csv&uri=/economy/inflationandpriceindices/timeseries/cdko/mm23",
-      "title": "Office of National Statistics"
+      "path": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cdko/mm23",
+      "title": "Office for National Statistics: Retail Prices Index, long run series, January 1974 = 100 (CDKO)"
+    },
+    {
+      "path": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cdsi/mm23",
+      "title": "Office for National Statistics: Retail Prices Index, long run series, annual percentage change (CDSI)"
     }
   ],
   "licenses": [
@@ -97,7 +100,7 @@
         "y": {
           "type": "log",
           "grid": true,
-          "label": "Price index (1974 = 100, log scale)",
+          "label": "Retail Prices Index (January 1974 = 100, log scale)",
           "tickFormat": ",d"
         },
         "marks": [
@@ -159,7 +162,7 @@
     },
     {
       "name": "inflation-since-1800",
-      "title": "UK inflation hit 11.6% in 2022, the highest since 1981",
+      "title": "UK inflation on the older RPI measure hit 11.6% in 2022, the highest since 1981",
       "resourceName": "inflation-uk",
       "specType": "plot",
       "spec": {
@@ -171,7 +174,7 @@
         },
         "y": {
           "grid": true,
-          "label": "Annual inflation (%)"
+          "label": "Annual RPI inflation (%)"
         },
         "marks": [
           {
